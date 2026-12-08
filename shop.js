@@ -146,6 +146,10 @@
   var itemsEl = document.querySelector('[data-cart-items]');
   var subEl = document.querySelector('[data-cart-subtotal]');
   var countEl = document.querySelector('[data-cart-count]');
+  // Broj je cisto vizuelan: pristupacno stanje korpe nosi aria-label dugmeta
+  // (vidi cartLabel). Postavlja se ovde, a ne u markupu, jer je uz staticki
+  // `hidden` atribut redundantan i W3C validator ga prijavljuje.
+  if (countEl) countEl.setAttribute('aria-hidden', 'true');
   var checkoutBtn = document.querySelector('[data-cart-checkout]');
   var toggle = document.querySelector('[data-cart-toggle]');
 
@@ -154,9 +158,26 @@
   // UI-initiated close (X, backdrop, Continue shopping, Escape) returns focus to the cart button
   function uiClose() { close(); if (toggle) toggle.focus(); }
 
+  // Srpski ima tri oblika za brojivu imenicu (1 artikal / 2-4 artikla /
+  // 5+ artikala, uz izuzetak 11-14), engleski dva. Kljuc se bira po broju, pa
+  // I.t() sam vrati srpski ili padne na engleski fallback.
+  function cartLabel(n) {
+    if (!n) return I.t('store.cart.open', 'Open cart');
+    var d10 = n % 10, d100 = n % 100;
+    var key = n === 1 ? 'store.cart.open.one'
+            : (d10 >= 2 && d10 <= 4 && (d100 < 12 || d100 > 14)) ? 'store.cart.open.few'
+            : 'store.cart.open.many';
+    var en = n === 1 ? 'Open cart, 1 item' : 'Open cart, {n} items';
+    return I.t(key, en).replace('{n}', n);
+  }
+
   function refresh() {
     var n = count();
     if (countEl) { countEl.textContent = n; countEl.hidden = n === 0; }
+    // Broj u bedzu je aria-hidden (dekorativan), pa pristupacno ime dugmeta
+    // mora samo da nosi stanje korpe. i18n ne dira ovaj atribut: shop.js ga
+    // jedini postavlja, i refresh() se vrti i na valens:langchange.
+    if (toggle) toggle.setAttribute('aria-label', cartLabel(n));
     if (subEl) subEl.textContent = S.eur(subtotal());
     if (checkoutBtn) checkoutBtn.textContent = I.t('cart.checkout', 'Checkout') + (n ? ' (' + n + ')' : '');
     if (!itemsEl) return;

@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+
+# Potvrda odjave sa mejling liste — nema šta da se indeksira
+Disallow: /unsubscribed.html
+
+# Seed podaci, ne sadržaj stranice
+Disallow: /assets/exercises_seed.json
+
+Sitemap: https://valens.rs/sitemap.xml

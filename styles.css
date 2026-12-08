@@ -27,18 +27,17 @@ ul { list-style: none; margin: 0; padding: 0; }
 }
 
 /* ============ Self-hosted Inter (variable font) ============ */
+/* Subsetovan na latinicu + Latin Extended-A (c/C/z/s/dj za srpski) +
+   interpunkciju i simbole koje sajt stvarno koristi: 62 KB umesto 874 KB TTF-a.
+   Oba ose su ocuvane (opsz 14-32, wght 100-900).
+   Italic nije ucitan namerno: koristio se za jedno pravilo (.review__pending),
+   a kostao je 487 KB. Browser ga sintetizuje. */
 @font-face {
   font-family: 'Inter';
-  src: url('assets/fonts/Inter-VariableFont_opsz,wght.ttf') format('truetype');
+  src: url('assets/fonts/Inter-var.woff2') format('woff2-variations'),
+       url('assets/fonts/Inter-var.woff2') format('woff2');
   font-weight: 100 900;
   font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Inter';
-  src: url('assets/fonts/Inter-Italic-VariableFont_opsz,wght.ttf') format('truetype');
-  font-weight: 100 900;
-  font-style: italic;
   font-display: swap;
 }
 
@@ -608,6 +607,9 @@ a.visually-hidden:focus {
 .mini-badge {
   position: relative;
   overflow: hidden;
+  /* container za badgeShine: cqw = 1% sirine ove kartice, pa sweep putuje
+     tacno isto kao kad je animirao `left` (-30% -> 115%) */
+  container-type: inline-size;
   margin-top: 24px;
   border: 1px solid var(--border-subtle);
   border-radius: 12px;
@@ -620,14 +622,17 @@ a.visually-hidden:focus {
   position: absolute;
   top: 0;
   bottom: 0;
+  left: 0;
   width: 60px;
-  transform: skewX(-18deg);
+  transform: translateX(-30cqw) skewX(-18deg);
   background: linear-gradient(90deg, transparent, rgba(155, 120, 212, 0.14), transparent);
   animation: badgeShine 3.2s ease-in-out infinite;
 }
+/* transform umesto `left`: `left` je terao layout u svakom frejmu beskonacne
+   animacije (izmereno: 1539 ms styleLayout na home). transform ide na GPU. */
 @keyframes badgeShine {
-  0% { left: -30%; }
-  55%, 100% { left: 115%; }
+  0% { transform: translateX(-30cqw) skewX(-18deg); }
+  55%, 100% { transform: translateX(115cqw) skewX(-18deg); }
 }
 .mini-badge__title {
   display: inline-block;
@@ -706,18 +711,22 @@ a.visually-hidden:focus {
 }
 .showcase__btn:hover { background: var(--elevated); box-shadow: 0 0 20px rgba(111, 77, 179, 0.35); }
 
-.showcase__dots { display: flex; justify-content: center; gap: 8px; margin-top: 8px; }
+.showcase__dots { display: flex; justify-content: center; gap: 8px; margin-top: 0; }
 .showcase__dot {
   width: 8px;
   height: 8px;
+  /* 8px tacka ostaje 8px, ali sedi u 24x24 klik zoni: WCAG 2.2 AA (2.5.8).
+     `background-color` a ne `background`, da shorthand ne resetuje background-clip. */
+  padding: 8px;
+  box-sizing: content-box;
+  background-clip: content-box;
   border-radius: 999px;
   border: none;
-  background: var(--border);
+  background-color: var(--border);
   cursor: pointer;
-  padding: 0;
   transition: width 0.3s var(--ease), background-color 0.3s ease;
 }
-.showcase__dot.is-active { width: 26px; background: var(--light-purple); }
+.showcase__dot.is-active { width: 26px; background-color: var(--light-purple); }
 
 @media (max-width: 640px) {
   .showcase__btn { display: none; }
@@ -1657,6 +1666,10 @@ a:hover > .app-badge {
 .cart-btn { position: relative; display: grid; place-items: center; width: 40px; height: 40px; margin-left: auto; background: transparent; border: 0; color: var(--ink); border-radius: 12px; cursor: pointer; transition: background 0.25s ease, color 0.25s ease; }
 .cart-btn:hover { background: rgba(155, 120, 212, 0.12); color: var(--light-purple); }
 .cart-btn__count { position: absolute; top: 1px; right: 0; background: var(--purple); color: #fff; font-size: 0.62rem; font-weight: 700; min-width: 16px; height: 16px; border-radius: 999px; display: grid; place-items: center; padding: 0 4px; }
+/* `display: grid` iznad nadjacava podrazumevano `display: none` koje nosi
+   atribut `hidden`, pa je bedz stajao vidljiv sa "0" na praznoj korpi.
+   Ostala mesta u ovom fajlu vec imaju isti [hidden] cuvar. */
+.cart-btn__count[hidden] { display: none; }
 .cart-btn__count.bump { animation: badgeBump 0.4s var(--ease); }
 @keyframes badgeBump { 0% { transform: scale(1); } 40% { transform: scale(1.5); } 100% { transform: scale(1); } }
 @media (min-width: 720px) {
@@ -1757,3 +1770,32 @@ a:hover > .app-badge {
 @media (max-width: 560px) {
   .consent__actions { width: 100%; justify-content: flex-end; }
 }
+
+/* ============ 404 ============ */
+.e404 {
+  position: relative;
+  overflow: hidden;
+  min-height: calc(100vh - 220px);
+  display: grid;
+  place-items: center;
+  padding: 120px 0 80px;
+}
+.e404__inner { position: relative; text-align: center; max-width: 620px; }
+.e404__code {
+  margin: 0 0 8px;
+  font-size: clamp(4.5rem, 16vw, 8rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  background: linear-gradient(135deg, var(--purple), var(--light-purple));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  opacity: 0.85;
+}
+.e404__title { margin: 0 0 14px; font-size: clamp(1.5rem, 4.5vw, 2.1rem); font-weight: 700; }
+.e404__sub { margin: 0 auto 28px; max-width: 46ch; color: var(--muted); line-height: 1.6; }
+.e404__actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+
+/* X profil jos ne postoji: ikonica je prisutna ali nije link */
+.social__link--inert { cursor: default; opacity: 0.45; }

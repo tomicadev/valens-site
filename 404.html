@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- Google tag (GA4) - property G-EP3WKL1GDF.
+       consent.js loads first on purpose: it puts the Consent Mode v2 default
+       (analytics denied) into the dataLayer before the tag can store anything,
+       which is the only moment that default still counts. -->
+  <script src="/consent.js"></script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=G-EP3WKL1GDF"></script>
+  <script>gtag('js', new Date());</script>
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="meta.title.e404">Page not found — VALENS</title>
+  <meta name="description" content="That page does not exist. Head back to VALENS." data-i18n-attr="content:meta.desc.e404">
+  <meta name="robots" content="noindex">
+
+  <!-- Every URL here is absolute: GitHub Pages serves this file from whatever
+       path the visitor mistyped, so relative links would resolve against it. -->
+  <link rel="icon" type="image/svg+xml" href="/assets/valens.svg">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="preload" href="/assets/fonts/Inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preconnect" href="https://www.googletagmanager.com">
+</head>
+<body>
+  <a class="visually-hidden" href="#main" data-i18n="a11y.skip">Skip to content</a>
+
+  <header class="nav" data-nav>
+    <div class="container nav__inner">
+      <a class="nav__brand" href="/">
+        <img src="/assets/valens.svg" alt="VALENS" width="28" height="28">
+      </a>
+      <button class="nav__toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="nav-menu" aria-label="Menu" data-i18n-attr="aria-label:a11y.menu">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav__menu" id="nav-menu" data-nav-menu>
+        <nav class="nav__links" aria-label="Primary" data-i18n-attr="aria-label:a11y.nav.primary">
+          <a href="/" data-i18n="nav.home">Home</a>
+          <a href="/ebooks.html" data-i18n="nav.ebooks">E-books</a>
+          <a href="/store.html" data-i18n="nav.store">Store</a>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="Language" data-i18n-attr="aria-label:a11y.lang">
+          <button type="button" data-lang-btn="en" class="is-active" aria-pressed="true">EN</button>
+          <button type="button" data-lang-btn="sr" aria-pressed="false">SR</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="e404">
+      <div class="aurora" aria-hidden="true">
+        <span class="aurora__blob aurora__blob--1"></span>
+        <span class="aurora__blob aurora__blob--3"></span>
+      </div>
+      <div class="container e404__inner">
+        <p class="e404__code" aria-hidden="true">404</p>
+        <h1 class="e404__title" data-i18n="e404.title">This page skipped leg day</h1>
+        <p class="e404__sub" data-i18n="e404.sub">The link is broken or the page moved. Everything else is still where you left it.</p>
+        <div class="e404__actions">
+          <a class="btn-pill" href="/" data-i18n="e404.home">Back to home</a>
+          <a class="btn-ghost" href="/ebooks.html" data-i18n="e404.ebooks">Browse e-books</a>
+          <a class="btn-ghost" href="/store.html" data-i18n="e404.store">Visit the store</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <img src="/assets/valens.svg" alt="" width="20" height="20">
+        <span>© 2026 VALENS</span>
+        <span class="chip">Early Access</span>
+      </div>
+      <ul class="footer__links">
+        <li><a href="/" data-i18n="nav.home">Home</a></li>
+        <li><a href="/ebooks.html" data-i18n="nav.ebooks">E-books</a></li>
+        <li><a href="/store.html" data-i18n="nav.store">Store</a></li>
+        <li><a href="https://tomicadev.github.io/valens-legal/privacy-policy.html" data-i18n="footer.privacy">Privacy</a></li>
+        <li><a href="https://tomicadev.github.io/valens-legal/account-deletion.html" data-i18n="footer.deletion">Account deletion</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="/config.js"></script>
+  <script src="/i18n.js"></script>
+  <script src="/main.js"></script>
+</body>
+</html>

@@ -20,6 +20,7 @@
     'a11y.skip': 'Preskoči na sadržaj',
     'a11y.menu': 'Meni',
     'a11y.lang': 'Jezik',
+    'a11y.showcase': 'Slike iz aplikacije',
     'a11y.close': 'Zatvori',
     'a11y.nav.primary': 'Glavna',
     'consent.aria': 'Pristanak na kolačiće',
@@ -265,6 +266,15 @@
     'books.n3000.extra.p': 'Kompletan sistem ishrane na 3000 kcal: strukturiran 7-dnevni plan ishrane, 31 recept bogat proteinima i kompletan vodič Osnove ishrane. Izaberi srpski ili engleski na naplati.',
     'books.n3000.extra.li1': '7-dnevni plan ishrane na 3000 kcal, sa zamenama obroka',
 
+    // --- 404 ---
+    'meta.title.e404': 'Stranica nije nađena — VALENS',
+    'meta.desc.e404': 'Ta stranica ne postoji. Vrati se na VALENS.',
+    'e404.title': 'Ova stranica je preskočila dan nogu',
+    'e404.sub': 'Link je pokvaren ili se stranica preselila. Sve ostalo je tamo gde si ostavio.',
+    'e404.home': 'Vrati se na početnu',
+    'e404.ebooks': 'Pogledaj e-knjige',
+    'e404.store': 'Idi u prodavnicu',
+
     // --- store ---
     'meta.title.store': 'VALENS Prodavnica — Odeća i oprema',
     'meta.desc.store': 'Brendirana VALENS odeća i oprema za trening — napravljena za teretanu.',
@@ -273,6 +283,9 @@
     'store.hero.title': 'Nosi svoj trud.',
     'store.hero.sub': 'Brendirana odeća i oprema za trening, napravljena za teretanu. Plaćanje pouzećem, besplatna dostava širom Srbije.',
     'store.nav.merch': 'Odeća',
+    'store.cart.open.one': 'Otvori korpu, 1 artikal',
+    'store.cart.open.few': 'Otvori korpu, {n} artikla',
+    'store.cart.open.many': 'Otvori korpu, {n} artikala',
     'store.group.apparel': 'Odeća',
     'store.group.accessories': 'Oprema',
 

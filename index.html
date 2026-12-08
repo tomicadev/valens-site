@@ -15,6 +15,7 @@
   <meta name="description" content="Track every workout, smash PRs, and train alongside your friends." data-i18n-attr="content:meta.desc.home">
 
   <link rel="icon" type="image/svg+xml" href="assets/valens.svg">
+  <link rel="canonical" href="https://valens.rs/">
 
   <meta property="og:title" content="VALENS — Workout tracker">
   <meta property="og:description" content="Track every workout, smash PRs, and train alongside your friends.">
@@ -27,6 +28,59 @@
   <meta name="twitter:image" content="https://valens.rs/assets/og-image.jpg">
 
   <link rel="stylesheet" href="styles.css">
+  <link rel="preload" href="assets/fonts/Inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preconnect" href="https://www.googletagmanager.com">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://valens.rs/#org",
+        "name": "VALENS",
+        "url": "https://valens.rs/",
+        "logo": "https://valens.rs/assets/valens.svg",
+        "sameAs": [
+          "https://www.instagram.com/matija_velickovic",
+          "https://www.tiktok.com/@tomicaaaaa"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://valens.rs/#website",
+        "url": "https://valens.rs/",
+        "name": "VALENS",
+        "publisher": {
+          "@id": "https://valens.rs/#org"
+        },
+        "inLanguage": [
+          "en",
+          "sr-Latn"
+        ]
+      },
+      {
+        "@type": "MobileApplication",
+        "@id": "https://valens.rs/#app",
+        "name": "VALENS — Workout Tracker",
+        "description": "Track every workout, smash PRs, and train alongside your friends.",
+        "operatingSystem": "ANDROID, IOS",
+        "applicationCategory": "HealthApplication",
+        "url": "https://valens.rs/",
+        "image": "https://valens.rs/assets/og-image.jpg",
+        "downloadUrl": "https://play.google.com/store/apps/details?id=rs.valens.app",
+        "installUrl": "https://apps.apple.com/us/app/valens-workout-tracker/id6792130521",
+        "publisher": {
+          "@id": "https://valens.rs/#org"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "EUR"
+        }
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <a class="visually-hidden" href="#main" data-i18n="a11y.skip">Skip to content</a>
@@ -73,10 +127,10 @@
           <p class="hero__subtitle intro" style="--d:0.42s" data-i18n="hero.subtitle">Track every workout, smash PRs, and train alongside your friends.</p>
           <div class="app-badges intro" style="--d:0.52s">
             <a href="https://play.google.com/store/apps/details?id=rs.valens.app">
-              <img class="play-badge" src="assets/google-play-badge.png" alt="Get it on Google Play">
+              <img class="play-badge" src="assets/google-play-badge.png" alt="Get it on Google Play" width="646" height="250">
             </a>
             <a href="https://apps.apple.com/us/app/valens-workout-tracker/id6792130521">
-              <img class="app-badge" src="assets/apple-app-store-badge.svg" alt="Download on the App Store">
+              <img class="app-badge" src="assets/apple-app-store-badge.svg" alt="Download on the App Store" width="120" height="40">
             </a>
           </div>
           <p class="hero__trust intro" style="--d:0.62s">
@@ -223,14 +277,18 @@
         <div class="showcase" data-reveal>
           <button class="showcase__btn showcase__btn--prev" type="button" data-showcase-prev aria-label="Previous screenshot">‹</button>
           <div class="showcase__viewport">
-            <div class="showcase__track" data-showcase-track>
-              <div class="showcase__slide"><div class="phone phone--sm"><img loading="lazy" src="assets/Screenshot_20260630_170857.webp" alt="VALENS Logs screen showing PULL and PUSH workout sessions with exercises and set counts"></div></div>
-              <div class="showcase__slide"><div class="phone phone--sm"><img loading="lazy" src="assets/Screenshot_20260630_170914.webp" alt="New Workout screen logging sets, reps and weight for an incline dumbbell press"></div></div>
-              <div class="showcase__slide"><div class="phone phone--sm"><img loading="lazy" src="assets/Screenshot_20260630_171023.webp" alt="Chest exercise library list with search"></div></div>
-              <div class="showcase__slide"><div class="phone phone--sm"><img loading="lazy" src="assets/Screenshot_20260630_171018.webp" alt="Exercise detail screen for Barbell Incline Bench Press showing target muscles"></div></div>
-              <div class="showcase__slide"><div class="phone phone--sm"><img loading="lazy" src="assets/Screenshot_20260630_182238.webp" alt="Routines Discover screen featuring the Mr. VALENS premium program"></div></div>
-              <div class="showcase__slide"><div class="phone phone--sm"><img loading="lazy" src="assets/Screenshot_20260630_170929.webp" alt="Profile screen with weekly streak, muscle map, PRs and achievements"></div></div>
-              <div class="showcase__slide"><div class="phone phone--sm"><img loading="lazy" src="assets/app_screenshot.webp" alt="Global leaderboard ranking lifters by total weight lifted"></div></div>
+            <!-- tabindex: skrolabilna oblast mora biti dostupna tastaturom (axe
+                 scrollable-region-focusable). role="region", a ne "group":
+                 samo region prolazi i axe pravilo focus-order-semantics. -->
+            <div class="showcase__track" data-showcase-track tabindex="0" role="region"
+                 aria-label="App screenshots" data-i18n-attr="aria-label:a11y.showcase">
+              <div class="showcase__slide"><div class="phone phone--sm"><img loading="lazy" width="720" height="1419" src="assets/Screenshot_20260630_170857.webp" alt="VALENS Logs screen showing PULL and PUSH workout sessions with exercises and set counts"></div></div>
+              <div class="showcase__slide"><div class="phone phone--sm"><img loading="lazy" width="720" height="1411" src="assets/Screenshot_20260630_170914.webp" alt="New Workout screen logging sets, reps and weight for an incline dumbbell press"></div></div>
+              <div class="showcase__slide"><div class="phone phone--sm"><img loading="lazy" width="720" height="1403" src="assets/Screenshot_20260630_171023.webp" alt="Chest exercise library list with search"></div></div>
+              <div class="showcase__slide"><div class="phone phone--sm"><img loading="lazy" width="720" height="1392" src="assets/Screenshot_20260630_171018.webp" alt="Exercise detail screen for Barbell Incline Bench Press showing target muscles"></div></div>
+              <div class="showcase__slide"><div class="phone phone--sm"><img loading="lazy" width="720" height="1409" src="assets/Screenshot_20260630_182238.webp" alt="Routines Discover screen featuring the Mr. VALENS premium program"></div></div>
+              <div class="showcase__slide"><div class="phone phone--sm"><img loading="lazy" width="720" height="1412" src="assets/Screenshot_20260630_170929.webp" alt="Profile screen with weekly streak, muscle map, PRs and achievements"></div></div>
+              <div class="showcase__slide"><div class="phone phone--sm"><img loading="lazy" width="720" height="1413" src="assets/app_screenshot.webp" alt="Global leaderboard ranking lifters by total weight lifted"></div></div>
             </div>
           </div>
           <button class="showcase__btn showcase__btn--next" type="button" data-showcase-next aria-label="Next screenshot">›</button>
@@ -339,10 +397,10 @@
         <h2 class="grad-text" data-i18n="cta.title">Start training with VALENS</h2>
         <div class="app-badges">
           <a href="https://play.google.com/store/apps/details?id=rs.valens.app">
-            <img class="play-badge" src="assets/google-play-badge.png" alt="Get it on Google Play">
+            <img class="play-badge" src="assets/google-play-badge.png" alt="Get it on Google Play" width="646" height="250">
           </a>
           <a href="https://apps.apple.com/us/app/valens-workout-tracker/id6792130521">
-            <img class="app-badge" src="assets/apple-app-store-badge.svg" alt="Download on the App Store">
+            <img class="app-badge" src="assets/apple-app-store-badge.svg" alt="Download on the App Store" width="120" height="40">
           </a>
         </div>
       </div>
