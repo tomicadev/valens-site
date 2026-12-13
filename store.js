@@ -103,6 +103,10 @@
           T('begin_checkout', { currency: 'EUR', value: it.price, items: [it] });
         });
         modalAction.appendChild(buy);
+        // lemon.js scans for .lemonsqueezy-button once, on load. This button is
+        // born when the modal opens, long after that — so without this call it
+        // stays a plain link and checkout leaves the site.
+        if (window.createLemonSqueezy) window.createLemonSqueezy();
       } else {
         var soon = document.createElement('button');
         soon.type = 'button';
