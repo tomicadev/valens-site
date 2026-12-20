@@ -2,6 +2,10 @@
   'use strict';
   var cfg = window.VALENS_CONFIG || {};
   var RATE = cfg.EUR_TO_RSD || 117.5;
+  // Merch is on show, not on sale. Every ordering control in this file is
+  // behind this flag so turning the shop on is a one-line change, not a
+  // rewrite. See MERCH_ORDERING in config.js.
+  var ORDERING = cfg.MERCH_ORDERING === true;
 
   // ---- pure helpers (verifiable) ----
   function eur(n) { return '€' + (Math.round(n * 100) / 100); }
@@ -37,9 +41,17 @@
   window.VALENS_SHOP.gaItem = gaItem;
 
   function cardHTML(p) {
+    // With ordering off the sizes are information, not a choice, so they render
+    // as plain chips — a disabled button that still takes focus is worse than no
+    // button at all for anyone on a keyboard or a screen reader.
     var sizes = (p.sizes || []).map(function (s) {
-      return '<button type="button" class="size" data-size="' + s + '">' + s + '</button>';
+      return ORDERING
+        ? '<button type="button" class="size" data-size="' + s + '">' + s + '</button>'
+        : '<span class="size">' + s + '</span>';
     }).join('');
+    var action = ORDERING
+      ? '<button type="button" class="btn-pill product__add" data-add' + (sizes ? ' disabled' : '') + '>' + esc(I.t('store.add', 'Add to cart')) + '</button>'
+      : '<button type="button" class="btn-pill product__add" disabled>' + esc(I.t('store.soon', 'Coming soon')) + '</button>';
     return '' +
       '<article class="product" data-sku="' + p.sku + '">' +
       '  <span class="product__ribbon" aria-hidden="true">' + esc(I.t('store.soon', 'Coming soon')) + '</span>' +
@@ -48,7 +60,7 @@
       '  <p class="product__desc">' + esc(pDesc(p)) + '</p>' +
       (sizes ? '  <div class="product__sizes" data-sizes>' + sizes + '</div>' : '') +
       '  <div class="product__buy"><span class="product__price">' + eur(p.price_eur) + '</span>' +
-      '  <button type="button" class="btn-pill product__add" data-add' + (sizes ? ' disabled' : '') + '>' + esc(I.t('store.add', 'Add to cart')) + '</button></div>' +
+      '  ' + action + '</div>' +
       '</article>';
   }
 
@@ -62,6 +74,7 @@
   }
 
   function wireCards() {
+    if (!ORDERING) return;
     document.querySelectorAll('.product').forEach(function (card) {
       var sku = card.dataset.sku;
       var chosen = null;
@@ -100,6 +113,20 @@
 (function () {
   'use strict';
   var KEY = 'valens_cart';
+  // Ordering off (MERCH_ORDERING in config.js): take the cart out of the page
+  // rather than hide it, so nothing is left behind for a keyboard or a crawler
+  // to reach. Leaving window.VALENS_CART undefined is also what stops the
+  // checkout module below — it returns early when the cart is missing. The
+  // stored cart goes too, so a basket filled before today cannot be carried
+  // into a checkout that no longer exists.
+  if (!(window.VALENS_CONFIG || {}).MERCH_ORDERING) {
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    ['[data-cart-toggle]', '[data-cart-drawer]', '[data-cart-backdrop]', '#checkout'].forEach(function (sel) {
+      var el = document.querySelector(sel);
+      if (el && el.parentNode) el.parentNode.removeChild(el);
+    });
+    return;
+  }
   var MAX_QTY = 9;
   var S = window.VALENS_SHOP;
   var T = window.VALENS_TRACK || function () {};
@@ -152,6 +179,9 @@
   if (countEl) countEl.setAttribute('aria-hidden', 'true');
   var checkoutBtn = document.querySelector('[data-cart-checkout]');
   var toggle = document.querySelector('[data-cart-toggle]');
+  // The button ships hidden in the markup so it never flashes on a page where
+  // ordering is off; reaching this line means ordering is on.
+  if (toggle) toggle.hidden = false;
 
   function open() { if (drawer) { drawer.hidden = false; backdrop.hidden = false; document.body.style.overflow = 'hidden'; } }
   function close() { if (drawer) { drawer.hidden = true; backdrop.hidden = true; document.body.style.overflow = ''; } }

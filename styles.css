@@ -1664,6 +1664,9 @@ a:hover > .app-badge {
 
 /* Cart button: pushed to the right edge of the header (auto margin), rightmost on desktop */
 .cart-btn { position: relative; display: grid; place-items: center; width: 40px; height: 40px; margin-left: auto; background: transparent; border: 0; color: var(--ink); border-radius: 12px; cursor: pointer; transition: background 0.25s ease, color 0.25s ease; }
+/* `display: grid` iznad nadjacava `hidden`, isto kao kod bedza ispod. Dugme
+   stoji skriveno u markupu dok je porucivanje ugaseno (MERCH_ORDERING). */
+.cart-btn[hidden] { display: none; }
 .cart-btn:hover { background: rgba(155, 120, 212, 0.12); color: var(--light-purple); }
 .cart-btn__count { position: absolute; top: 1px; right: 0; background: var(--purple); color: #fff; font-size: 0.62rem; font-weight: 700; min-width: 16px; height: 16px; border-radius: 999px; display: grid; place-items: center; padding: 0 4px; }
 /* `display: grid` iznad nadjacava podrazumevano `display: none` koje nosi
