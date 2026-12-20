@@ -1,20 +1,61 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<!-- Each page is listed twice, once per language, and every entry
+     carries the full set of alternates including itself. That is what
+     Google asks for; a page that lists an alternate the alternate does
+     not list back is ignored. ?lang=sr is handled by i18n.js. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://valens.rs/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valens.rs/"/>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://valens.rs/?lang=sr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valens.rs/"/>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://valens.rs/?lang=sr</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valens.rs/"/>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://valens.rs/?lang=sr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valens.rs/"/>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://valens.rs/ebooks.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valens.rs/ebooks.html"/>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://valens.rs/ebooks.html?lang=sr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valens.rs/ebooks.html"/>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://valens.rs/ebooks.html?lang=sr</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valens.rs/ebooks.html"/>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://valens.rs/ebooks.html?lang=sr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valens.rs/ebooks.html"/>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://valens.rs/store.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valens.rs/store.html"/>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://valens.rs/store.html?lang=sr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valens.rs/store.html"/>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://valens.rs/store.html?lang=sr</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valens.rs/store.html"/>
+    <xhtml:link rel="alternate" hreflang="sr" href="https://valens.rs/store.html?lang=sr"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valens.rs/store.html"/>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

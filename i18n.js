@@ -91,6 +91,7 @@
     'capture.btn': 'Prijavi se',
 
     'cta.title': 'Počni da treniraš uz VALENS',
+    'cta.qr': 'Skeniraj da otvoriš VALENS na telefonu',
 
     // --- ebooks ---
     'meta.title.ebooks': 'VALENS E-knjige — Planovi treninga i ishrane',
@@ -376,6 +377,26 @@
 
   var lang = 'en';
   try { if (localStorage.getItem(LS_KEY) === 'sr') lang = 'sr'; } catch (e) {}
+  // ?lang= beats the stored choice. Without it the Serbian site has no address
+  // of its own: a search engine only ever sees English, and a link someone
+  // shares always opens in whatever language the recipient last picked. The
+  // hreflang tags in every page point at ?lang=sr, so this is what makes them
+  // tell the truth.
+  var urlLang = null;
+  try {
+    var q = new URLSearchParams(location.search).get('lang');
+    if (q === 'sr' || q === 'en') { urlLang = q; lang = q; }
+  } catch (e) {}
+
+  // Googlebot reads the canonical after running the page's scripts, so the
+  // Serbian URL has to declare itself canonical or it is folded into the
+  // English one and never indexed separately.
+  function syncCanonical() {
+    var link = document.querySelector('link[rel="canonical"]');
+    if (!link) return;
+    var base = link.href.split('?')[0].split('#')[0];
+    link.href = lang === 'sr' ? base + '?lang=sr' : base;
+  }
 
   // Originalni EN sadržaj, upamćen pri prvom prelasku na SR (za povratak).
   var textOrig = new WeakMap();
@@ -429,6 +450,7 @@
 
   function applyAll() {
     document.documentElement.lang = lang === 'sr' ? 'sr-Latn' : 'en';
+    syncCanonical();
     document.querySelectorAll('[data-i18n]').forEach(applyText);
     document.querySelectorAll('[data-i18n-html]').forEach(applyHtml);
     document.querySelectorAll('[data-i18n-attr]').forEach(applyAttrs);
@@ -447,6 +469,14 @@
     if (l === lang) return;
     lang = l;
     try { localStorage.setItem(LS_KEY, l); } catch (e) {}
+    // Keep the address bar honest, so the page stays shareable in the language
+    // actually on screen. replaceState, not pushState: switching language is
+    // not a new place, and Back should leave the page rather than undo it.
+    try {
+      var u = new URL(location.href);
+      if (l === 'sr') u.searchParams.set('lang', 'sr'); else u.searchParams.delete('lang');
+      history.replaceState(null, '', u.pathname + u.search + u.hash);
+    } catch (e) {}
     applyAll();
     updateSwitch();
     document.dispatchEvent(new CustomEvent('valens:langchange', { detail: { lang: l } }));
@@ -458,5 +488,8 @@
     btn.addEventListener('click', function () { setLang(btn.getAttribute('data-lang-btn')); });
   });
   updateSwitch();
+  syncCanonical();
   if (lang === 'sr') applyAll();
+  // ?lang=sr is a choice too — remember it, so the next page keeps the language.
+  if (urlLang) { try { localStorage.setItem(LS_KEY, urlLang); } catch (e) {} }
 })();

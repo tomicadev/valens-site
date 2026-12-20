@@ -1,0 +1,8 @@
+# Reporting a security problem with valens.rs
+# This covers the website only. The VALENS mobile app and its backend are
+# separate; mention which one you are reporting.
+
+Contact: mailto:valens.gym.app@gmail.com
+Expires: 2027-12-19T23:59:59.000Z
+Preferred-Languages: sr, en
+Canonical: https://valens.rs/.well-known/security.txt

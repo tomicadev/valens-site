@@ -1,0 +1,14 @@
+{
+  "name": "VALENS — Workout tracker",
+  "short_name": "VALENS",
+  "description": "Track every workout, smash PRs, and train alongside your friends.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "browser",
+  "background_color": "#0C080D",
+  "theme_color": "#0C080D",
+  "icons": [
+    { "src": "/assets/icon-192.png", "type": "image/png", "sizes": "192x192", "purpose": "any maskable" },
+    { "src": "/assets/icon-512.png", "type": "image/png", "sizes": "512x512", "purpose": "any maskable" }
+  ]
+}

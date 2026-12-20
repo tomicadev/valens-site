@@ -283,3 +283,55 @@
     });
   }
 })();
+
+/* --- App badges: which store this device has, and where the visitor came from --- */
+(function () {
+  'use strict';
+
+  // Sniffing the user agent is the wrong tool for layout, but it is the right
+  // one for this: the question is literally which app store the device has.
+  // iPadOS reports itself as a Mac, hence the touch check.
+  var ua = navigator.userAgent || '';
+  var platform = 'desktop';
+  if (/android/i.test(ua)) platform = 'android';
+  else if (/iPhone|iPod/i.test(ua)) platform = 'ios';
+  else if (/iPad/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1)) platform = 'ios';
+  // Styling hook only: both badges stay in the page and in the tab order, the
+  // device's own store just comes first. Guessing wrong costs a visitor
+  // nothing, which is why this is CSS order and not a hidden element.
+  document.documentElement.setAttribute('data-platform', platform);
+
+  // Each badge already carries utm_content — which badge was pressed. What
+  // brought someone to the site in the first place (an Instagram post, the QR
+  // on a flyer) is only in this page's own URL, so copy it across. Without
+  // that, every install in Play Console looks like it came from "the website".
+  var landing;
+  try { landing = new URLSearchParams(location.search); } catch (e) { return; }
+  var carry = {};
+  ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term'].forEach(function (k) {
+    var v = landing.get(k);
+    if (v) carry[k] = v;
+  });
+  if (!Object.keys(carry).length) return;
+
+  document.querySelectorAll('a[data-store="play"]').forEach(function (a) {
+    try {
+      var u = new URL(a.href);
+      // Play carries the whole campaign inside one encoded `referrer` value.
+      var ref = new URLSearchParams(u.searchParams.get('referrer') || '');
+      Object.keys(carry).forEach(function (k) { ref.set(k, carry[k]); });
+      u.searchParams.set('referrer', ref.toString());
+      a.href = u.toString();
+    } catch (e) {}
+  });
+
+  document.querySelectorAll('a[data-store="ios"]').forEach(function (a) {
+    try {
+      var u = new URL(a.href);
+      // Apple takes a single opaque campaign token, capped at 40 characters.
+      var ct = [carry.utm_source, a.getAttribute('data-placement')].filter(Boolean).join('-');
+      if (ct) u.searchParams.set('ct', ct.slice(0, 40));
+      a.href = u.toString();
+    } catch (e) {}
+  });
+})();

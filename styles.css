@@ -1287,6 +1287,17 @@ a.visually-hidden:focus {
 
 /* --- App store badges --- */
 .app-badges { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-inline: auto; justify-content: center; }
+/* Device's own store first. Both badges stay in the DOM and in the tab order,
+   so a wrong guess just means the right one is second. */
+[data-platform="ios"] .app-badges a[data-store="ios"],
+[data-platform="android"] .app-badges a[data-store="play"] { order: -1; }
+
+/* QR to continue on a phone. Hidden until main.js says this is a desktop —
+   default-hidden, so no flash on the devices it is useless for. */
+.get-qr { display: none; }
+[data-platform="desktop"] .get-qr { display: block; margin: 22px auto 0; text-align: center; }
+.get-qr img { display: block; width: 150px; height: 150px; margin: 0 auto; padding: 10px; border-radius: 12px; background: #fff; }
+.get-qr__note { margin: 10px 0 0; font-size: 0.82rem; color: var(--muted); }
 .app-badges .play-badge { height: 50px; }
 /* Apple's badge art fills its box edge-to-edge, while Google's PNG has ~33% built-in
    transparent padding — so at equal element height Apple renders visually larger. Size the

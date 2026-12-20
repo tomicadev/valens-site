@@ -11,17 +11,37 @@
 
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0C080D">
   <title data-i18n="meta.title.home">VALENS — Workout tracker</title>
   <meta name="description" content="Track every workout, smash PRs, and train alongside your friends." data-i18n-attr="content:meta.desc.home">
 
   <link rel="icon" type="image/svg+xml" href="assets/valens.svg">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
   <link rel="canonical" href="https://valens.rs/">
+
+  <!-- The Serbian copy is swapped in by i18n.js, so ?lang=sr is the only
+       address a crawler can index it under. The three links are identical on
+       both URLs, which is what hreflang requires to be believed. -->
+  <link rel="alternate" hreflang="en" href="https://valens.rs/">
+  <link rel="alternate" hreflang="sr" href="https://valens.rs/?lang=sr">
+  <link rel="alternate" hreflang="x-default" href="https://valens.rs/">
+
+  <!-- Safari on iOS offers the app from a bar at the top of the page. -->
+  <meta name="apple-itunes-app" content="app-id=6792130521">
 
   <meta property="og:title" content="VALENS — Workout tracker">
   <meta property="og:description" content="Track every workout, smash PRs, and train alongside your friends.">
   <meta property="og:image" content="https://valens.rs/assets/og-image.jpg">
   <meta property="og:url" content="https://valens.rs/">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="VALENS">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="VALENS — Train. Track. Transform.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="sr_RS">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="VALENS — Workout tracker">
   <meta name="twitter:description" content="Track every workout, smash PRs, and train alongside your friends.">
@@ -68,7 +88,7 @@
         "url": "https://valens.rs/",
         "image": "https://valens.rs/assets/og-image.jpg",
         "downloadUrl": "https://play.google.com/store/apps/details?id=rs.valens.app",
-        "installUrl": "https://apps.apple.com/us/app/valens-workout-tracker/id6792130521",
+        "installUrl": "https://apps.apple.com/app/id6792130521",
         "publisher": {
           "@id": "https://valens.rs/#org"
         },
@@ -126,10 +146,10 @@
           </h1>
           <p class="hero__subtitle intro" style="--d:0.42s" data-i18n="hero.subtitle">Track every workout, smash PRs, and train alongside your friends.</p>
           <div class="app-badges intro" style="--d:0.52s">
-            <a href="https://play.google.com/store/apps/details?id=rs.valens.app">
+            <a href="https://play.google.com/store/apps/details?id=rs.valens.app&amp;referrer=utm_source%3Dvalens.rs%26utm_medium%3Dwebsite%26utm_campaign%3Dsite%26utm_content%3Dhero" data-store="play" data-placement="hero">
               <img class="play-badge" src="assets/google-play-badge.png" alt="Get it on Google Play" width="646" height="250">
             </a>
-            <a href="https://apps.apple.com/us/app/valens-workout-tracker/id6792130521">
+            <a href="https://apps.apple.com/app/id6792130521?ct=site-hero" data-store="ios" data-placement="hero">
               <img class="app-badge" src="assets/apple-app-store-badge.svg" alt="Download on the App Store" width="120" height="40">
             </a>
           </div>
@@ -323,8 +343,8 @@
         <div class="reviews__cta" data-reveal>
           <p class="reviews__cta-text" data-i18n="reviews.cta.text">Already training with VALENS?</p>
           <div class="reviews__cta-actions">
-            <a class="btn-pill" href="https://play.google.com/store/apps/details?id=rs.valens.app" target="_blank" rel="noopener" data-i18n="reviews.cta.play">★ Rate on Google Play</a>
-            <a class="btn-ghost" href="https://apps.apple.com/us/app/valens-workout-tracker/id6792130521" target="_blank" rel="noopener" data-i18n="reviews.cta.appstore">★ Rate on the App Store</a>
+            <a class="btn-pill" href="https://play.google.com/store/apps/details?id=rs.valens.app&amp;referrer=utm_source%3Dvalens.rs%26utm_medium%3Dwebsite%26utm_campaign%3Dsite%26utm_content%3Dreviews" data-store="play" data-placement="reviews" target="_blank" rel="noopener" data-i18n="reviews.cta.play">★ Rate on Google Play</a>
+            <a class="btn-ghost" href="https://apps.apple.com/app/id6792130521?ct=site-reviews" data-store="ios" data-placement="reviews" target="_blank" rel="noopener" data-i18n="reviews.cta.appstore">★ Rate on the App Store</a>
           </div>
         </div>
       </div>
@@ -395,11 +415,17 @@
       <img class="cta-band__mark" src="assets/valens.svg" alt="" aria-hidden="true">
       <div class="container cta-band__inner" data-reveal>
         <h2 class="grad-text" data-i18n="cta.title">Start training with VALENS</h2>
+        <!-- Shown only when main.js has decided this is a desktop: the badges
+             below are useless there, because the stores open on a phone. -->
+        <div class="get-qr">
+          <img src="assets/qr-get-the-app.svg" alt="" width="150" height="150" loading="lazy" decoding="async">
+          <p class="get-qr__note" data-i18n="cta.qr">Scan to open VALENS on your phone</p>
+        </div>
         <div class="app-badges">
-          <a href="https://play.google.com/store/apps/details?id=rs.valens.app">
+          <a href="https://play.google.com/store/apps/details?id=rs.valens.app&amp;referrer=utm_source%3Dvalens.rs%26utm_medium%3Dwebsite%26utm_campaign%3Dsite%26utm_content%3Dcta" data-store="play" data-placement="cta">
             <img class="play-badge" src="assets/google-play-badge.png" alt="Get it on Google Play" width="646" height="250">
           </a>
-          <a href="https://apps.apple.com/us/app/valens-workout-tracker/id6792130521">
+          <a href="https://apps.apple.com/app/id6792130521?ct=site-cta" data-store="ios" data-placement="cta">
             <img class="app-badge" src="assets/apple-app-store-badge.svg" alt="Download on the App Store" width="120" height="40">
           </a>
         </div>

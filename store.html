@@ -11,17 +11,37 @@
 
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0C080D">
   <title data-i18n="meta.title.store">VALENS Store — Merch &amp; Accessories</title>
   <meta name="description" content="Branded VALENS apparel and training accessories — merch and gear built for the gym floor." data-i18n-attr="content:meta.desc.store">
 
   <link rel="icon" type="image/svg+xml" href="assets/valens.svg">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
   <link rel="canonical" href="https://valens.rs/store.html">
+
+  <!-- The Serbian copy is swapped in by i18n.js, so ?lang=sr is the only
+       address a crawler can index it under. The three links are identical on
+       both URLs, which is what hreflang requires to be believed. -->
+  <link rel="alternate" hreflang="en" href="https://valens.rs/store.html">
+  <link rel="alternate" hreflang="sr" href="https://valens.rs/store.html?lang=sr">
+  <link rel="alternate" hreflang="x-default" href="https://valens.rs/store.html">
+
+  <!-- Safari on iOS offers the app from a bar at the top of the page. -->
+  <meta name="apple-itunes-app" content="app-id=6792130521">
 
   <meta property="og:title" content="VALENS Store — Merch &amp; Accessories">
   <meta property="og:description" content="Branded VALENS apparel and training accessories.">
   <meta property="og:image" content="https://valens.rs/assets/og-image.jpg">
   <meta property="og:url" content="https://valens.rs/store.html">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="VALENS">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="VALENS — Train. Track. Transform.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="sr_RS">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="VALENS Store — Merch &amp; Accessories">
   <meta name="twitter:description" content="Branded VALENS apparel and training accessories.">
